@@ -1,33 +1,82 @@
-# 👤 Face Detection (Python + OpenCV)
+# Face Detection with OpenCV YuNet
 
-A simple real-time face detection project built using Python and OpenCV. It detects faces from webcam video and highlights them with rectangles.
+A fast, accurate, real-time face detector for webcams and videos. It uses
+OpenCV's YuNet 2023 model, which offers substantially better accuracy and
+precision than the older Haar cascade approach.
 
----
+## Highlights
 
-## 📸 Demo
+- High-precision face detection with configurable confidence thresholds
+- Five facial landmarks for each detected face
+- Webcam, video-file, and image-path input
+- Annotated MP4 output
+- Optional FPS display and landmark rendering
+- Automatic model download with SHA-256 verification
+- Cross-platform OpenCV camera support
+- Tested on Python 3.10-3.13
 
-![Face Detection Demo](demop.png)
-
----
-
-## ⚙️ Features
-
-- Real-time face detection using webcam
-- Uses Haar Cascade classifier
-- Lightweight and fast
-- Beginner-friendly OpenCV project
-
----
-
-## 🛠️ Tech Stack
-
-- Python
-- OpenCV
-
----
-
-## 🚀 How to Run
+## Install
 
 ```bash
-pip install opencv-python
-python face_detection.py
+git clone https://github.com/KHATRI777/Face_detection.git
+cd Face_detection
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+On Windows, activate the environment with `.venv\Scripts\activate`.
+
+## Run
+
+Use your default camera:
+
+```bash
+python face_detect.py
+```
+
+Process a video without opening a preview window:
+
+```bash
+python face_detect.py --source recording.mp4 --no-display --output annotated.mp4
+```
+
+Use a stricter threshold for fewer false positives:
+
+```bash
+python face_detect.py --confidence 0.95
+```
+
+Press `Esc` to stop preview mode.
+
+## Options
+
+```text
+--source SOURCE          Camera index or video path (default: 0)
+--model PATH             Path to a YuNet ONNX model
+--input-size WIDTHxHEIGHT
+                         Detector input size (default: 320x320)
+--confidence FLOAT       Minimum confidence from 0 to 1 (default: 0.7)
+--nms FLOAT              Non-max suppression threshold (default: 0.3)
+--top-k INTEGER          Maximum detections before NMS (default: 5000)
+--output PATH            Write annotated MP4 video
+--no-display             Process without a preview window
+--no-mirror              Do not flip camera frames
+--no-landmarks           Hide facial landmarks
+--show-fps               Display processing frame rate
+```
+
+The YuNet model is bundled in `models/`. If the bundled file is missing, the
+application downloads the official OpenCV Zoo model to the user cache and
+verifies its SHA-256 checksum before loading it.
+
+The bundled YuNet model is released under the MIT License; see
+[`models/LICENSE`](models/LICENSE). YuNet was developed by Shiqi Yu and
+contributors.
+
+## Development
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
