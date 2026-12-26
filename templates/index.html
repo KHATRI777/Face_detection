@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Face Detection - YuNet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">OpenCV YuNet</p>
+        <h1>Face Detection</h1>
+        <p>Use your browser camera for private, real-time face detection.</p>
+      </header>
+
+      <section class="camera-card">
+        <div class="stage">
+          <video id="camera" autoplay muted playsinline></video>
+          <canvas id="overlay" aria-label="Face detection overlay"></canvas>
+          <div id="start-message">
+            <button id="start-camera" type="button">Start camera</button>
+            <p>Camera access stays in your browser and is sent to the server only for detection.</p>
+          </div>
+        </div>
+        <div class="status-row">
+          <span id="status" role="status">Camera stopped</span>
+          <span id="face-count">0 faces</span>
+        </div>
+      </section>
+
+      <p class="privacy">
+        Frames are processed for detection and are not stored.
+      </p>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

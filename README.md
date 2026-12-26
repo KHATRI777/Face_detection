@@ -49,6 +49,29 @@ python face_detect.py --confidence 0.95
 
 Press `Esc` to stop preview mode.
 
+## Browser webcam app
+
+Run the browser app locally:
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open `http://localhost:5000`, allow camera access, and press **Start camera**.
+The browser sends JPEG frames to the server for detection; frames are not stored.
+
+## Deploy to Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/KHATRI777/Face_detection)
+
+The repository includes [`render.yaml`](render.yaml), which creates a free
+web service using Gunicorn. Render will ask you to authorize the GitHub
+repository and then build and start the app. Once deployment finishes, open
+the generated `https://...onrender.com` URL and allow camera access.
+
+The camera requires HTTPS, which Render provides automatically.
+
 ## Options
 
 ```text

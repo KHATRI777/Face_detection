@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 import pytest
 
+import app
 import face_detect
 
 
@@ -57,3 +58,34 @@ def test_yunet_detects_demo_face():
     assert len(detections) == 1
     assert detections[0].confidence >= 0.7
     assert len(detections[0].landmarks) == 5
+
+
+def test_web_health():
+    client = app.app.test_client()
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
+
+
+def test_web_detect_demo_face():
+    import base64
+
+    client = app.app.test_client()
+    with open("demop.png", "rb") as image_file:
+        encoded = base64.b64encode(image_file.read()).decode("ascii")
+
+    response = client.post("/api/detect", json={"image": encoded})
+
+    assert response.status_code == 200
+    result = response.get_json()
+    assert len(result["faces"]) == 1
+    assert result["faces"][0]["confidence"] >= 0.7
+
+
+def test_web_detect_rejects_invalid_image():
+    client = app.app.test_client()
+    response = client.post("/api/detect", json={"image": "not-base64"})
+
+    assert response.status_code == 400
+    assert "error" in response.get_json()
